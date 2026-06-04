@@ -16,6 +16,15 @@
           }
         ],
         "matcher" : "Bash"
+      },
+      {
+        "hooks" : [
+          {
+            "command" : "echo '{\"decision\": \"block\", \"reason\": \"git push requires explicit user instruction. Say push or push the branch to proceed.\"}'",
+            "type" : "command"
+          }
+        ],
+        "matcher" : "Bash(git push*)"
       }
     ]
   },

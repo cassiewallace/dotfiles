@@ -5,7 +5,13 @@
 @/Users/cassiewallace/.agents/skills/appkit-accessibility-auditor/SKILL.md
 @/Users/cassiewallace/.agents/skills/find-skills/SKILL.md
 @/Users/cassiewallace/.agents/skills/uikit-accessibility-auditor/SKILL.md
-@/Users/cassiewallace/Developer/scavenger-hunt/.agents/skills/core-data-expert/SKILL.md
+
+## Writing style
+
+- No em dashes (`—`). Use colons, periods, semicolons, or parens. Applies everywhere: prose, comments, log strings, commit messages, PR descriptions. Strip any in content I'm editing.
+- No negative-space writing. Describe what exists, not what's absent. Cut "What's not tracked" / "What this isn't" sections, "unlike other tools" contrasts, and hedge disclaimers about features that aren't there. State a real limitation once if it'll trip people up.
+- No flowery language. Plain over clever. Headings are short noun phrases, not participial qualifiers or "for X" suffixes. Cut adverbs/adjectives that aren't working (seamlessly, comprehensive, powerful, robust, modern, elegant, clean). Don't preview what a section covers; just write it.
+- Word choice: don't say "idempotent" (use "re-running is safe" / "a no-op"). Lead with what a thing IS, not what it incidentally provides (FlowDeck and RocketSim are CLI tools that ship a skill, not "skills").
 
 ## Code style preferences
 
