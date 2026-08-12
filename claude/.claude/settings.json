@@ -1,32 +1,45 @@
 {
-  "attribution" : {
-    "commit" : "",
-    "pr" : ""
+  "attribution": {
+    "commit": "",
+    "pr": ""
   },
-  "enabledPlugins" : {
-    "swift-lsp@claude-plugins-official" : true
-  },
-  "hooks" : {
-    "PreToolUse" : [
+  "hooks": {
+    "PreToolUse": [
       {
-        "hooks" : [
+        "matcher": "Bash",
+        "hooks": [
           {
-            "command" : "\/Users\/cassiewallace\/.claude\/hooks\/flowdeck\/flowdeck-guard.sh",
-            "type" : "command"
+            "type": "command",
+            "command": "/Users/cassiewallace/.claude/hooks/flowdeck/flowdeck-guard.sh"
           }
-        ],
-        "matcher" : "Bash"
+        ]
       },
       {
-        "hooks" : [
+        "matcher": "Bash(git push*)",
+        "hooks": [
           {
-            "command" : "echo '{\"decision\": \"block\", \"reason\": \"git push requires explicit user instruction. Say push or push the branch to proceed.\"}'",
-            "type" : "command"
+            "type": "command",
+            "command": "echo '{\"decision\": \"block\", \"reason\": \"git push requires explicit user instruction. Say push or push the branch to proceed.\"}'"
           }
-        ],
-        "matcher" : "Bash(git push*)"
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /Users/cassiewallace/.claude/hooks/prose-guard.py",
+            "timeout": 15,
+            "statusMessage": "Checking prose for banned phrasing..."
+          }
+        ]
       }
     ]
   },
-  "theme" : "dark-ansi"
+  "enabledPlugins": {
+    "swift-lsp@claude-plugins-official": true,
+    "superpowers@claude-plugins-official": true
+  },
+  "theme": "dark-ansi"
 }
