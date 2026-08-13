@@ -1,3 +1,4 @@
+@/Users/cassiewallace/.agents/skills/prose-style/SKILL.md
 @/Users/cassiewallace/.agents/skills/airbnb-swift-style/SKILL.md
 @/Users/cassiewallace/.agents/skills/swift-concurrency/SKILL.md
 @/Users/cassiewallace/.agents/skills/swift-testing-expert/SKILL.md
@@ -10,21 +11,9 @@
 
 ## Writing style
 
-- **Banned phrases, never emit.** Not "avoid" — prohibited, in prose, comments, PRs, commits,
-  Linear: `load-bearing` · `doing real work` / `doing actual work` · `worth noting` (and
-  worth knowing/flagging/mentioning) · `to be clear` · `here's the thing` · `crucially` ·
-  `the real fix is` · `honestly`. Do not swap in a synonym, and do not suppress the token
-  mid-word and patch around it. The sentence frame that wanted the phrase is the error:
-  delete the clause and state the causal fact directly. A Stop hook enforces this
-  (`~/.claude/hooks/prose-guard.py`).
-- No metacommentary. Never write a sentence whose subject is a word, a sentence, a point, or a
-  fact, and never write a sentence whose only job is to introduce the next one. No "Two things
-  worth your call:" before asking, no "Three findings:" before listing. Headings and lists
-  already do that work; start with the content.
-- No em dashes (`—`). Use colons, periods, semicolons, or parens. Applies everywhere: prose, comments, log strings, commit messages, PR descriptions. Strip any in content I'm editing.
-- No negative-space writing. Describe what exists, not what's absent. Cut "What's not tracked" / "What this isn't" sections, "unlike other tools" contrasts, and hedge disclaimers about features that aren't there. State a real limitation once if it'll trip people up.
-- No flowery language. Plain over clever. Headings are short noun phrases, not participial qualifiers or "for X" suffixes. Cut adverbs/adjectives that aren't working (seamlessly, comprehensive, powerful, robust, modern, elegant, clean). Don't preview what a section covers; just write it.
-- Word choice: don't say "idempotent" (use "re-running is safe" / "a no-op"). Lead with what a thing IS, not what it incidentally provides (FlowDeck and RocketSim are CLI tools that ship a skill, not "skills").
+Owned by the `prose-style` skill, included at the top of this file so it is always in context.
+Banned phrases, the significance-announcer tic and its disguises, metacommentary, em dashes,
+negative-space writing, and word choice all live there. Edit the skill, not this section.
 
 ## Code style preferences
 

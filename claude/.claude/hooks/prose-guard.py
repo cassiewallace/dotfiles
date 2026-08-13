@@ -19,7 +19,15 @@ BANNED = [
     # mode that got the phrase banned in the first place.
     (r"load-bear", "load-bearing"),
     (r"doing (real|actual|a lot of) work", "doing real/actual work"),
-    (r"\bworth (not|know|flag|mention|call|nam|highlight)\w*", "worth noting/knowing/flagging"),
+    # "worth" + a speech-act verb, enumerated rather than \w+ing because the tic is
+    # specifically announcing that something will be said. "worth doing", "worth
+    # trying", "not worth optimizing" judge an action and are legitimate.
+    (r"\bworth (stat|say|not|know|flag|mention|call|nam|highlight|repeat|emphasi[sz]|"
+     r"stress|underscor|spell|point|clarif|add|remember|recall|observ|remark|quantif|"
+     r"restat|reiterat|unpack|be explicit|being explicit)\w*",
+     "worth <speech act>"),
+    (r"\b(put|putting|stated?) (plainly|bluntly)\b|\bto put it (plainly|bluntly|simply)\b",
+     "put plainly"),
     (r"—", "em dash"),
     # Announcing instead of saying.
     (r"\bto be clear\b", "to be clear"),
@@ -31,6 +39,20 @@ BANNED = [
     (r"\bcrucially\b", "crucially"),
     (r"\bat the end of the day\b", "at the end of the day"),
     (r"\bhonestly\b|\bto be honest\b", "honest hedging"),
+    # Disguises for the significance-announcer frame. Banning only the "worth X"
+    # tokens above just moves the tic: the same clause comes back as "two things
+    # that came up" or "one thing to know". The frame is the violation, so the
+    # rewrites get caught too. Each pattern needs a following noun or verb so
+    # ordinary uses ("keep the change in its layer") do not match.
+    (r"\bworth (your|the) (call|while|time|attention)\b", "worth your call"),
+    (r"\b(one|another|some) thing to (know|note|flag|mention)\b", "one thing to know"),
+    (r"\bsomething to (know|note|flag|keep in mind|be aware of)\b", "something to know"),
+    (r"\b(keep|bear) in mind\b", "keep in mind"),
+    (r"\bfor what it'?s worth\b", "for what it's worth"),
+    (r"\bof note\b|\bnotably\b", "of note/notably"),
+    (r"\b(a few|several|two|three|four|\d+) things?\b[^.\n]{0,40}?"
+     r"\b(came up|to know|to flag|to note|i did not|i didn'?t|you should)\b",
+     "counted-items preamble"),
 ]
 
 
