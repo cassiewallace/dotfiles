@@ -9,8 +9,19 @@ This repo is the source of truth for my AI-era dev environment: global Claude Co
   - `CLAUDE.md`: global instructions covering Swift style, verification rules, PR/commit conventions, and pointers to every agent skill.
   - `settings.json`: theme, enabled plugins, and the FlowDeck PreToolUse hook.
   - `hooks/flowdeck/flowdeck-guard.sh`: blocks `xcodebuild`, `xcrun simctl`, `xcrun devicectl`, and friends in favor of [FlowDeck](https://flowdeck.dev), the agent-friendly replacement for Apple's CLI tools.
+  - `hooks/prose-guard.py`: Stop hook that blocks banned phrasing in agent prose. The rules it enforces live in the `prose-style` skill.
+- **`agents/.agents/skills/`**: the agent skills I wrote myself, tracked as content because nothing else can restore them.
 - **`skills.manifest`**: every external [agent skill](https://www.anthropic.com/news/skills) I use, with the `npx skills add` command to re-install it.
 - **`Brewfile`**: Homebrew packages (scaffold; add as you go).
+
+Agent skills reach `~/.agents/skills/` two different ways, and the split matters when adding one:
+
+| Kind | Lives in | Restored by |
+|---|---|---|
+| Written by me | `agents/.agents/skills/<name>/` in this repo | `install.sh` symlinks it |
+| Installed from a registry | not tracked here | `skills.manifest` via `npx skills add` |
+
+Registry skills stay untracked on purpose. `npx skills` owns that directory and updates it in place, so vendoring a copy here would turn every skill update into an uncommitted diff and let the copy drift from upstream.
 
 ## Agent skills
 

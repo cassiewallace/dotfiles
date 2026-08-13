@@ -1,4 +1,6 @@
-# Agent skills to re-install into ~/.agents/skills/ on a fresh machine.
+# Registry-sourced agent skills to re-install into ~/.agents/skills/ on a fresh machine.
+# Skills I wrote myself are not listed here: they are tracked as content under
+# agents/.agents/skills/ and symlinked into place by install.sh.
 # Format: <skill-name> | <install-command>
 # Lines starting with `#` and blank lines are ignored.
 # install.sh skips any skill whose ~/.agents/skills/<skill-name>/ directory already exists.
