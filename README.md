@@ -10,6 +10,7 @@ This repo is the source of truth for my AI-era dev environment: global Claude Co
   - `settings.json`: theme, enabled plugins, and the FlowDeck PreToolUse hook.
   - `hooks/flowdeck/flowdeck-guard.sh`: blocks `xcodebuild`, `xcrun simctl`, `xcrun devicectl`, and friends in favor of [FlowDeck](https://flowdeck.dev), the agent-friendly replacement for Apple's CLI tools.
   - `hooks/prose-guard.py`: Stop hook that blocks banned phrasing in agent prose. The rules it enforces live in the `prose-style` skill.
+- **`codex/.codex/AGENTS.md`**: personal Codex instructions, including the Frisbee spacing rules, restored to `~/.codex/AGENTS.md` by `install.sh`.
 - **`agents/.agents/skills/`**: the agent skills I wrote myself, tracked as content because nothing else can restore them.
 - **`skills.manifest`**: every external [agent skill](https://www.anthropic.com/news/skills) I use, with the `npx skills add` command to re-install it.
 - **`Brewfile`**: Homebrew packages (scaffold; add as you go).
@@ -65,6 +66,7 @@ Put it at the same relative path inside a package. The tree mirrors `$HOME`:
 ```
 zsh/.zshrc                              -> ~/.zshrc
 claude/.claude/settings.json            -> ~/.claude/settings.json
+codex/.codex/AGENTS.md                  -> ~/.codex/AGENTS.md
 claude/.claude/hooks/foo/foo.sh         -> ~/.claude/hooks/foo/foo.sh
 ```
 

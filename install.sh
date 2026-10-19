@@ -91,7 +91,7 @@ link_package() {
   done < <(find "$pkg_dir" -type f -print0)
 }
 
-for pkg in zsh claude agents; do
+for pkg in zsh claude codex agents; do
   link_package "$pkg"
 done
 
