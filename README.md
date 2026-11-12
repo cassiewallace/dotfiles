@@ -10,8 +10,8 @@ This repo is the source of truth for my AI-era dev environment: global Claude Co
   - `settings.json`: theme, enabled plugins, and the FlowDeck PreToolUse hook.
   - `hooks/flowdeck/flowdeck-guard.sh`: blocks `xcodebuild`, `xcrun simctl`, `xcrun devicectl`, and friends in favor of [FlowDeck](https://flowdeck.dev), the agent-friendly replacement for Apple's CLI tools.
   - `hooks/prose-guard.py`: Stop hook that blocks banned phrasing in agent prose. The rules it enforces live in the `prose-style` skill.
-- **`codex/.codex/AGENTS.md`**: personal Codex instructions, including the Frisbee spacing rules, restored to `~/.codex/AGENTS.md` by `install.sh`.
-- **`agents/.agents/skills/`**: the agent skills I wrote myself, tracked as content because nothing else can restore them.
+- **`codex/.codex/AGENTS.md`**: personal Codex instructions for implementation simplicity, SwiftUI layout and Frisbee spacing, API contract reviews, PR templates, and ticket workflow; restored to `~/.codex/AGENTS.md` by `install.sh`.
+- **`agents/.agents/skills/`**: the agent skills I wrote myself, tracked as content because nothing else can restore them. Includes `prose-style` for concise writing and PR descriptions, and `diagnostic-scope` for choosing focused experiments before adding instrumentation.
 - **`skills.manifest`**: every external [agent skill](https://www.anthropic.com/news/skills) I use, with the `npx skills add` command to re-install it.
 - **`Brewfile`**: Homebrew packages (scaffold; add as you go).
 

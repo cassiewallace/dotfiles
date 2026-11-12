@@ -10,6 +10,40 @@ tickets, docs. A Stop hook (`~/.claude/hooks/prose-guard.py`) blocks the turn on
 patterns. The hook is a backstop, not the rule. Passing it is not the goal; not reaching for the
 frame is.
 
+## Writing on Cassie's behalf
+
+Write PR descriptions and other artifacts authored on Cassie's behalf in her voice.
+Use first person for her actions and testing, never third-person attribution such as
+"Cassie checked" or "the user reported." For example: "I checked the component and
+badge previews in Xcode, and they look good." Preserve the actual scope and certainty
+of the testing; changing voice must not turn an observation into a stronger claim.
+
+## PR descriptions
+
+Keep the reason for the change. Write for a teammate who has not read the diff or conversation.
+
+- Read the repository's current PR template, including hidden guidance, before drafting or
+  updating. Preserve its required headings and content. Aim for 100–180 words overall;
+  required context takes precedence over the length target.
+- **Summary:** State what changes and why. Explain a surprising design choice in plain
+  language, including the constraint that makes it necessary. For example: "Apple Wallet
+  handshakes are single-use, so the client needs stricter retry and logging behavior."
+- **Risk:** Give the required risk level, a concrete failure and its impact, and the relevant
+  recovery action. Keep this distinct from the summary; include rollout details the template requires.
+- **Testing:** Name the suites or scenarios actually checked and their results. Include counts
+  or commands when they help assess coverage or the template requires them. State remaining
+  verification in one sentence when possible. Preserve the scope and certainty of the evidence.
+- Describe the finished change. Remove debugging history, intermediate failures, stale
+  "unpushed" notes, and follow-up ticket inventories. If a dependency limits this PR's behavior
+  or verification, name that dependency where it affects the reader's assessment.
+- Use ordinary verbs such as "sends," "checks," and "returns." Keep implementation details
+  that explain a decision or help assess risk; trim lists of types, methods, and files that
+  merely repeat the diff.
+
+Before saving, check: "Would a teammate understand why this code exists without asking for
+an explanation?" Give each fact one home, preserve required evidence, and read the description
+aloud for wording you would use with a teammate.
+
 ## The significance-announcer tic
 
 The recurring failure is a clause whose only job is to tell the reader that what follows matters,

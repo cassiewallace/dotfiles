@@ -15,9 +15,24 @@ Owned by the `prose-style` skill, included at the top of this file so it is alwa
 Banned phrases, the significance-announcer tic and its disguises, metacommentary, em dashes,
 negative-space writing, and word choice all live there. Edit the skill, not this section.
 
+
+## Diagnostic investigations
+
+For debugging, incident investigation, or evidence gathering, read `/Users/c.wallace/.agents/skills/diagnostic-scope/SKILL.md` before proposing or adding instrumentation.
+
 ## Code style preferences
 
+- Prefer simple implementations: reuse existing behavior and configuration, minimize branching and abstractions, and add complexity only for a concrete requirement.
+
+- Avoid `= nil` defaults for optional parameters; require callers to pass the optional value explicitly. Keep a type optional only when absence is a meaningful supported case.
+
 - Push shared behavior into the owning type rather than spreading it across call sites. Logging, multi-step sequences, and repeated error handling belong in the manager/service/repository that owns the operation. Call sites should handle only their own UI concerns (toasts, error models, navigation).
+
+### SwiftUI layout
+
+- Before introducing `GeometryReader`, geometry callbacks, or measurement state, inspect comparable screens and reuse their existing layout patterns and shared components.
+- Prefer stacks, safe-area insets, and existing header sizing APIs for navigation and header layout. Use geometry measurement only when those patterns cannot express the requirement; explain the concrete need.
+- Do not replace design constants with measurement plumbing solely to remove numeric literals. Keep intentional design dimensions or aspect ratios named and traceable to the design, and use spacing tokens where applicable.
 
 ### Frisbee spacing
 
@@ -55,8 +70,14 @@ outcome, including future unknown values.
 
 ## PR preferences
 
+- Before creating or updating a PR description, read the repository’s PR instructions and applicable PR template, including its comments. Follow the repository’s required headings, subsections, content, and level of detail. Repository PR description requirements take precedence over the personal defaults below.
+- Keep prose concise within the required structure. Replace template prompts with authored content, and include required acceptance criteria, testing evidence, and screenshots when applicable. Omit sections only when the repository permits it.
+
 - Format PR titles as `[TICKET-ID] Title` with the ticket ID in square brackets, e.g. `[MOB-1079] Show streak button when coin flip begins`.
-- Use "## Testing" (not "## Test plan") as the testing section heading.
-- Use "## Changes" (not "## What changed") as the changes section heading.
+- When the repository does not specify a PR description structure, use "## Changes" and "## Testing". For small changes, one or two sentences describing the problem and resulting behavior plus brief testing evidence are enough.
 - Write testing steps as user-facing scenarios (what the user does and sees), not implementation details. Reference the user type/situation from the Linear ticket when relevant (e.g. "as a user with an active multi-day streak") and frame steps in simulator terms.
 - Prefer small, discrete commits with clear commit messages describing the change, even on draft PRs. Don't amend prior commits to fold in new changes; add new commits instead.
+
+## Ticket workflow
+
+- When I say “let’s work on” or “start” a ticket, move that Jira ticket to In Progress as part of starting the work. Check its current status and available transitions first, then apply the appropriate transition without asking for separate permission.
