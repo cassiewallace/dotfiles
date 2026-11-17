@@ -20,6 +20,10 @@ negative-space writing, and word choice all live there. Edit the skill, not this
 
 For debugging, incident investigation, or evidence gathering, read `/Users/c.wallace/.agents/skills/diagnostic-scope/SKILL.md` before proposing or adding instrumentation.
 
+## Implementation and code review
+
+Before implementing or refactoring, read `/Users/c.wallace/.agents/skills/implementation-simplicity/SKILL.md` and inspect existing APIs and comparable callers. Before requesting agent or human review, follow `/Users/c.wallace/.agents/skills/code-review-sequence/SKILL.md`: simplify the current implementation, justify retained abstractions, verify affected behavior, then review the resulting revision. Apply these skills alongside language and framework skills. In read-only reviews, preserve the requested scope and report supported findings without editing.
+
 ## Code style preferences
 
 - Prefer simple implementations: reuse existing behavior and configuration, minimize branching and abstractions, and add complexity only for a concrete requirement.

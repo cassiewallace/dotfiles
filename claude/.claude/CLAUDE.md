@@ -15,6 +15,10 @@ Owned by the `prose-style` skill, included at the top of this file so it is alwa
 Banned phrases, the significance-announcer tic and its disguises, metacommentary, em dashes,
 negative-space writing, and word choice all live there. Edit the skill, not this section.
 
+## Implementation and code review
+
+Before implementing or refactoring, read `/Users/c.wallace/.agents/skills/implementation-simplicity/SKILL.md` and inspect existing APIs and comparable callers. Before requesting agent or human review, follow `/Users/c.wallace/.agents/skills/code-review-sequence/SKILL.md`: simplify the current implementation, justify retained abstractions, verify affected behavior, then review the resulting revision. Apply these skills alongside language and framework skills. In read-only reviews, preserve the requested scope and report supported findings without editing.
+
 ## Code style preferences
 
 - Push shared behavior into the owning type rather than spreading it across call sites. Logging, multi-step sequences, and repeated error handling belong in the manager/service/repository that owns the operation. Call sites should handle only their own UI concerns (toasts, error models, navigation).
