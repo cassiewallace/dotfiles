@@ -24,6 +24,8 @@ For debugging, incident investigation, or evidence gathering, read `/Users/c.wal
 
 Before implementing or refactoring, read `/Users/c.wallace/.agents/skills/implementation-simplicity/SKILL.md` and inspect existing APIs and comparable callers. Before requesting agent or human review, follow `/Users/c.wallace/.agents/skills/code-review-sequence/SKILL.md`: simplify the current implementation, justify retained abstractions, verify affected behavior, then review the resulting revision. Apply these skills alongside language and framework skills. In read-only reviews, preserve the requested scope and report supported findings without editing.
 
+When helping me review someone else's PR, follow the guided review in `/Users/c.wallace/.agents/skills/code-review-sequence/SKILL.md`.
+
 ## Code style preferences
 
 - Prefer simple implementations: reuse existing behavior and configuration, minimize branching and abstractions, and add complexity only for a concrete requirement.
