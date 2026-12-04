@@ -13,6 +13,20 @@ Inspect existing APIs and comparable callers before adding custom machinery. Com
 2. Search the codebase, installed dependencies, and relevant platform APIs for an existing solution. Read its implementation or authoritative documentation and representative call sites. Verify availability and behavior in the current session.
 3. Start with direct use or composition of that solution. Before adding an abstraction, name the concrete requirement it satisfies and the gap in the simpler option. A possible future use or a reassuring type name is insufficient justification.
 
+## Follow the user's example
+
+When the user points to a concrete implementation as the pattern to follow, read that code and a call site. Match its division of responsibilities and its shape before considering another approach. If the example uses a plain state struct, keep state in a plain struct and leave presentation with the existing component.
+
+When the user corrects the approach by naming an example, return to that example and remove the mismatched code. Check the resulting diff against the example before review. If a requirement prevents following it, explain the specific mismatch and get agreement before substituting a different design.
+
+## Frisbee UI
+
+For any new or changed UI in a project that uses Frisbee, use existing Frisbee components wherever they meet the requirement.
+
+1. Before writing UI, search the local Frisbee source and the installed design-system dependency for views, modifiers, and configurations by behavior. Read a comparable feature call site and trace it to the shared implementation. A search for a proposed view name alone can miss a component exposed by a modifier.
+2. Try the existing component and its configuration first. Keep its built-in defaults and fallbacks. Compose shared components when needed. If a design differs, identify the concrete required difference and consider aligning it with Frisbee before extending the component. Build custom UI only when the shared component and composition cannot meet the requirement.
+3. Before review, check each new UI surface in the diff against the Frisbee implementation you inspected. Remove duplicate layout, illustrations, and fallback behavior covered by Frisbee. Keep this check when custom code already exists or the review is near.
+
 ## Before review
 
 Read the current diff and inspect each added layer, state variable, branch, observer, filter, and construction path:
