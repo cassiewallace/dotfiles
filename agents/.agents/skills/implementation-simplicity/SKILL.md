@@ -13,6 +13,8 @@ Inspect existing APIs and comparable callers before adding custom machinery. Com
 2. Search the codebase, installed dependencies, and relevant platform APIs for an existing solution. Read its implementation or authoritative documentation and representative call sites. Verify availability and behavior in the current session.
 3. Start with direct use or composition of that solution. Before adding an abstraction, name the concrete requirement it satisfies and the gap in the simpler option. A possible future use or a reassuring type name is insufficient justification.
 
+4. Identify the production caller, the closest existing implementation, and the smallest remaining gap. When production wiring is deferred, keep caller-specific helpers and dependencies with that work. Keep presentation-only code in the current change when that split is part of the agreed scope.
+
 ## Follow the user's example
 
 When the user points to a concrete implementation as the pattern to follow, read that code and a call site. Match its division of responsibilities and its shape before considering another approach. If the example uses a plain state struct, keep state in a plain struct and leave presentation with the existing component.
@@ -24,8 +26,9 @@ When the user corrects the approach by naming an example, return to that example
 For any new or changed UI in a project that uses Frisbee, use existing Frisbee components wherever they meet the requirement.
 
 1. Before writing UI, search the local Frisbee source and the installed design-system dependency for views, modifiers, and configurations by behavior. Read a comparable feature call site and trace it to the shared implementation. A search for a proposed view name alone can miss a component exposed by a modifier.
-2. Try the existing component and its configuration first. Keep its built-in defaults and fallbacks. Compose shared components when needed. If a design differs, identify the concrete required difference and consider aligning it with Frisbee before extending the component. Build custom UI only when the shared component and composition cannot meet the requirement.
-3. Before review, check each new UI surface in the diff against the Frisbee implementation you inspected. Remove duplicate layout, illustrations, and fallback behavior covered by Frisbee. Keep this check when custom code already exists or the review is near.
+2. Try the existing component through its normal presentation API. Identify what the existing caller gets for layout, sizing, actions, illustration, fallback, and accessibility. Keep those defaults and limit changes to the gap the feature requires.
+3. When a design is close to Frisbee and differs in a concrete way, tell Cassie which component and caller you found, what reuse would look like, and which visual or behavioral details differ. Ask which differences to keep and recommend aligning to Frisbee when appropriate. Wait for her direction before implementing a workaround, custom UI or asset, or shared API change for the gap. Continue any work independent of that decision. Apply her direction directly if she has already resolved the difference.
+4. Before review, check each new or changed UI surface against the Frisbee implementation and its existing callers. Remove duplicate layout, illustrations, and fallback behavior covered by Frisbee.
 
 ## Before review
 

@@ -7,12 +7,12 @@ description: Use when preparing code for review, requesting an agent or human re
 
 ## Implementation handoff
 
-1. **Read the current change.** Confirm the target, requirements, applicable instructions, and complete diff.
+1. **Read the current change.** Read the applicable instructions and latest ticket scope. Compare the full diff against the intended base. Tie each added dependency, string, asset, test, and caller-facing helper to a requirement. Recheck these additions when the scope narrows or its production caller moves to another change.
 2. **Simplify before dispatch.** Use [implementation-simplicity](../implementation-simplicity/SKILL.md). Inspect existing APIs and comparable callers, apply supported simplifications, and justify retained abstractions before requesting review. This is the implementer's responsibility even when tests already pass.
-3. **Verify the resulting behavior.** Run checks appropriate to the changes. Include affected timing, cancellation, or recovery paths. Identify any unverified behavior.
+3. **Verify the resulting behavior.** For shared components, trace the existing and new call paths, including default configuration, fallbacks, and accessibility. Run checks appropriate to the current revision within the user's build and test instructions, including affected timing, cancellation, or recovery paths. Distinguish formatter and diff checks, past test results, and behavior verified on the current revision.
 4. **Review the resulting revision.** Follow the requested reviewer setup and comparison. Ask for concrete correctness findings and, when the review scope permits, actionable simplification feedback. Supply requirements, relevant source references, and the actual diff or revisions; let the reviewer assess the code independently.
 5. **Resolve feedback and recheck.** Try a proposed simplification before defending the existing design. Verify affected behavior after changes and ensure the review evidence describes the resulting revision.
-6. **Prepare human review.** State the resulting behavior, why remaining complexity is needed, and verification limits. Complete the simplification pass before calling the work ready for review.
+6. **Prepare human review.** Before staging and before pushing, check the full branch diff and staged files for unrelated changes, including Xcode project and scheme rewrites. Keep unrelated worktree edits out of the commit. Check that reviewer steps match the current preview fixture. Honor the user's instructions on PR description edits and preserve their wording and screenshots. State why any remaining complexity is needed and the verification limits for the revision under review.
 
 ## Read-only reviews
 
