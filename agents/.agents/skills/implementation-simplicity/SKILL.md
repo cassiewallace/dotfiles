@@ -13,6 +13,7 @@ For inherited work, inspect the full change against the intended base before edi
 
 1. Identify the behavior and constraints the change must preserve.
 2. Search the codebase, installed dependencies, and relevant platform APIs for an existing solution. Read its implementation or authoritative documentation and representative call sites. Verify availability and behavior in the current session.
+   Before adding a lifecycle observer or callback, trace how the production caller already handles the same event. Reuse that path when it covers the required timing and lifetime. If it falls short, state the missing guarantee before adding a new path. Repeat this check after splitting or narrowing the change.
 3. Start with direct use or composition of the existing solution. For a shared decision, first try a function that returns a value. Before adding a class, observer, or mutable state, name its production owner and the current requirement that needs it. For each added abstraction, explain what the simpler option cannot express.
 
 4. Identify the current production caller or the intended caller if integration is deferred. Inspect the closest existing implementation and identify the smallest remaining gap. When production wiring is deferred, keep caller-specific helpers and dependencies with that work. Keep presentation-only code in the current change when that split is part of the agreed scope.
@@ -33,6 +34,8 @@ For any new or changed UI in a project that uses Frisbee, use existing Frisbee c
 4. Before review, check each new or changed UI surface against the Frisbee implementation and its existing callers. Remove duplicate layout, illustrations, and fallback behavior covered by Frisbee.
 
 ## Before review
+
+If the repository checks PR size in Danger or similar CI tooling, run its size rule against the intended base before creating the review commit. Report the measured score and whether it warns or blocks.
 
 Read the current diff and inspect each added layer, state variable, branch, observer, filter, and construction path:
 
