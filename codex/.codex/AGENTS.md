@@ -32,7 +32,7 @@ When helping me review someone else's PR, follow the guided review in `/Users/c.
 - When a design is close to a shared component such as Frisbee, show me the existing component and the concrete visual or behavioral differences. Ask which differences to keep before adding a custom implementation or changing the shared API. Use the existing defaults for everything else. Follow the example I name.
 - Land caller-specific integration code with its production caller unless we agree on a presentation-only split. Use the interactive preview for a small presentation change. Add tests when I ask, the repository requires them, or the change needs coverage for a specific regression the existing tests miss.
 
-- Prefer simple implementations: reuse existing behavior and configuration, minimize branching and abstractions, and add complexity only for a concrete requirement.
+- Prefer simple implementations: reuse existing behavior and configuration, minimize branching and abstractions, and add complexity only for a concrete requirement. Prefer a small function that returns a value for a shared decision. Keep presentation, refresh timing, and in-flight work with the caller or flow that owns them. Recheck the scope of inherited changes before publishing.
 
 - Avoid `= nil` defaults for optional parameters; require callers to pass the optional value explicitly. Keep a type optional only when absence is a meaningful supported case.
 

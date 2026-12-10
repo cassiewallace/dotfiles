@@ -9,11 +9,13 @@ Inspect existing APIs and comparable callers before adding custom machinery. Com
 
 ## Before implementation
 
+For inherited work, inspect the full change against the intended base before editing, including staged, unstaged, and untracked files. Identify the parts that fulfill the current request and the parts whose production callers belong to separate work. Preserve existing user edits outside the requested scope.
+
 1. Identify the behavior and constraints the change must preserve.
 2. Search the codebase, installed dependencies, and relevant platform APIs for an existing solution. Read its implementation or authoritative documentation and representative call sites. Verify availability and behavior in the current session.
-3. Start with direct use or composition of that solution. Before adding an abstraction, name the concrete requirement it satisfies and the gap in the simpler option. A possible future use or a reassuring type name is insufficient justification.
+3. Start with direct use or composition of the existing solution. For a shared decision, first try a function that returns a value. Before adding a class, observer, or mutable state, name its production owner and the current requirement that needs it. For each added abstraction, explain what the simpler option cannot express.
 
-4. Identify the production caller, the closest existing implementation, and the smallest remaining gap. When production wiring is deferred, keep caller-specific helpers and dependencies with that work. Keep presentation-only code in the current change when that split is part of the agreed scope.
+4. Identify the current production caller or the intended caller if integration is deferred. Inspect the closest existing implementation and identify the smallest remaining gap. When production wiring is deferred, keep caller-specific helpers and dependencies with that work. Keep presentation-only code in the current change when that split is part of the agreed scope.
 
 ## Follow the user's example
 
