@@ -18,6 +18,10 @@ For inherited work, inspect the full change against the intended base before edi
 
 4. Identify the current production caller or the intended caller if integration is deferred. Inspect the closest existing implementation and identify the smallest remaining gap. When production wiring is deferred, keep caller-specific helpers and dependencies with that work. Keep presentation-only code in the current change when that split is part of the agreed scope.
 
+## Shared session state
+
+When session state must outlive individual presentations, keep it with the existing caller or application owner that controls its lifetime. Have the caller resolve the session and pass it explicitly to the composer. Keep the composer focused on constructing the feature. When moving member-scoped state, verify that reopening for the same member reuses the session and that a different member starts fresh.
+
 ## Follow the user's example
 
 When the user points to a concrete implementation as the pattern to follow, read that code and a call site. Match its division of responsibilities and its shape before considering another approach. If the example uses a plain state struct, keep state in a plain struct and leave presentation with the existing component.

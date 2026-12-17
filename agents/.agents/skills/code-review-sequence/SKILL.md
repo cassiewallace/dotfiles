@@ -14,6 +14,10 @@ description: Use when preparing code for review, requesting an agent or human re
 5. **Resolve feedback and recheck.** Try a proposed simplification before defending the existing design. Verify affected behavior after changes and ensure the review evidence describes the resulting revision.
 6. **Prepare human review.** Before staging and before pushing, check the full branch diff and staged files for unrelated changes, including Xcode project and scheme rewrites. Keep unrelated worktree edits out of the commit. Check that reviewer steps match the current preview fixture. Honor the user's instructions on PR description edits and preserve their wording and screenshots. State why any remaining complexity is needed and the verification limits for the revision under review. When handing off a code change for publishing, give separate production and test line counts for the full diff, name the live entry points it changes, and identify any integration that belongs to follow-up work. Rate risk using the repository’s criteria and the behavior users can reach in this revision.
 
+## Commit identity on GitHub
+
+Before an authorized commit for a GitHub PR, check the effective author and committer email against the current user's known GitHub commit identity on that branch. If the account protects a private email, use its verified GitHub noreply address for that commit. If GitHub rejects a push with `GH007`, correct the identity on the affected unpublished commit, verify that its file tree is identical, and retry the normal push. Leave GitHub privacy settings and global Git configuration as configured.
+
 ## Read-only reviews
 
 Preserve the user's pinned comparison, fresh-reviewer requirements, and no-edit boundaries. When delegation is required, include the simplicity inspection in the reviewer's task. Report concrete maintainability opportunities separately from defects when the requested format allows them. In a defects-only review, retain its finding threshold and describe only qualifying defects and material uncertainties.
