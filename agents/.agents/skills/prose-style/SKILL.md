@@ -30,9 +30,15 @@ Keep the reason for the change. Write for a teammate who has not read the diff o
   handshakes are single-use, so the client needs stricter retry and logging behavior."
 - **Risk:** Give the required risk level, a concrete failure and its impact, and the relevant
   recovery action. Keep this distinct from the summary; include rollout details the template requires.
-- **Testing:** Name the suites or scenarios actually checked and their results. Include counts
-  or commands when they help assess coverage or the template requires them. State remaining
-  verification in one sentence when possible. Preserve the scope and certainty of the evidence.
+- **Testing:** Record what Cassie personally tested and the observed results, using first
+  person or concise result bullets. Use the testing she reports or confirms. Ask for her
+  results when they're needed and missing. Keep agent-run checks in chat. Put instructions
+  for reviewers in a separate section when requested or required by the repository.
+  Include the suites, pass counts, build profiles, environments, and walkthrough results
+  that help a reader understand the coverage. Link to screenshots or recordings Cassie
+  provided when they support a result. Attribute CI and stacked PR runs to their source
+  and revision when known, and report their actual status. Close with material coverage
+  gaps and the reason when known.
 - Describe the finished change. Remove debugging history, intermediate failures, stale
   "unpushed" notes, and follow-up ticket inventories. If a dependency limits this PR's behavior
   or verification, name that dependency where it affects the reader's assessment.
@@ -43,6 +49,15 @@ Keep the reason for the change. Write for a teammate who has not read the diff o
 Before saving, check: "Would a teammate understand why this code exists without asking for
 an explanation?" Give each fact one home, preserve required evidence, and read the description
 aloud for wording you would use with a teammate.
+
+### Testing example
+
+- **Package tests** on a cloud Mac: ProfileTests passed 12 of 12 tests. The stacked PR's AccountTests suite passed 44 tests.
+- **App build:** The cloud debug build succeeded.
+- **Stage walkthrough:** I opened the profile, updated the display name, and reopened the screen. The new name persisted. The recording is in the comments.
+- **CI:** The merge build is running.
+
+Not covered: profiles with no display name (no fixture on stage) and a real device.
 
 ## The significance-announcer tic
 

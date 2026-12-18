@@ -80,12 +80,13 @@ outcome, including future unknown values.
 
 ## PR preferences
 
+- Use the `prose-style` skill for PR Testing. Record what I personally tested and what happened. Use my voice or concise result bullets. Report relevant CI and stacked PR results with clear attribution and name material coverage gaps. Keep agent verification in chat and put reviewer instructions in a separate section only when requested or required. If my testing details are missing, ask me before claiming coverage.
+
 - Before creating or updating a PR description, read the repository’s PR instructions and applicable PR template, including its comments. Follow the repository’s required headings, subsections, content, and level of detail. Repository PR description requirements take precedence over the personal defaults below.
 - Keep prose concise within the required structure. Replace template prompts with authored content, and include required acceptance criteria, testing evidence, and screenshots when applicable. Omit sections only when the repository permits it.
 
 - Format PR titles as `[TICKET-ID] Title` with the ticket ID in square brackets, e.g. `[MOB-1079] Show streak button when coin flip begins`.
 - When the repository does not specify a PR description structure, use "## Changes" and "## Testing". For small changes, one or two sentences describing the problem and resulting behavior plus brief testing evidence are enough.
-- Write testing steps as user-facing scenarios (what the user does and sees), not implementation details. Reference the user type/situation from the Linear ticket when relevant (e.g. "as a user with an active multi-day streak") and frame steps in simulator terms.
 - Prefer small, discrete commits with clear commit messages describing the change, even on draft PRs. Don't amend prior commits to fold in new changes; add new commits instead.
 
 ## Ticket workflow
