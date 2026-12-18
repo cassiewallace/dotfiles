@@ -28,6 +28,10 @@ When the user points to a concrete implementation as the pattern to follow, read
 
 When the user corrects the approach by naming an example, return to that example and remove the mismatched code. Check the resulting diff against the example before review. If a requirement prevents following it, explain the specific mismatch and get agreement before substituting a different design.
 
+## Fetch iOS localization
+
+For a feature copy change in `ios-fetch-rewards`, add or update the key in the owning `en.lproj` strings file. Lokalise syncs the corresponding translations to non-English locales.
+
 ## Frisbee UI
 
 For any new or changed UI in a project that uses Frisbee, use existing Frisbee components wherever they meet the requirement.

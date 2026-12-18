@@ -18,6 +18,10 @@ description: Use when preparing code for review, requesting an agent or human re
 
 Before an authorized commit for a GitHub PR, check the effective author and committer email against the current user's known GitHub commit identity on that branch. If the account protects a private email, use its verified GitHub noreply address for that commit. If GitHub rejects a push with `GH007`, correct the identity on the affected unpublished commit, verify that its file tree is identical, and retry the normal push. Leave GitHub privacy settings and global Git configuration as configured.
 
+## Fetch iOS localization
+
+When reviewing an `ios-fetch-rewards` feature PR, check the locale files in its diff against the target branch. Flag hand-edited non-English entries and keep the English source change. Lokalise sync commits own the translated entries.
+
 ## Read-only reviews
 
 Preserve the user's pinned comparison, fresh-reviewer requirements, and no-edit boundaries. When delegation is required, include the simplicity inspection in the reviewer's task. Report concrete maintainability opportunities separately from defects when the requested format allows them. In a defects-only review, retain its finding threshold and describe only qualifying defects and material uncertainties.

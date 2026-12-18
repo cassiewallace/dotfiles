@@ -27,6 +27,10 @@ Before implementing or refactoring, read `/Users/c.wallace/.agents/skills/implem
 
 When helping me review someone else's PR, follow the guided review in `/Users/c.wallace/.agents/skills/code-review-sequence/SKILL.md`.
 
+## Fetch iOS localization
+
+In `ios-fetch-rewards` feature PRs, edit the English source in `en.lproj`. Lokalise owns all non-English locales, including `es-419.lproj`, and delivers translations through its sync commits.
+
 ## Code style preferences
 
 - When a design is close to a shared component such as Frisbee, show me the existing component and the concrete visual or behavioral differences. Ask which differences to keep before adding a custom implementation or changing the shared API. Use the existing defaults for everything else. Follow the example I name.
