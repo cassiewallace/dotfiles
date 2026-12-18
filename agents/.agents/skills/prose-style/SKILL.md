@@ -1,6 +1,6 @@
 ---
 name: prose-style
-description: Use in every response. Governs Cassie's phrasing rules for prose, comments, commits, PRs, and Linear: the banned-phrase list, the significance-announcer tic and its disguises, and the rewrite to apply instead.
+description: "Use in every response. Governs Cassie's phrasing rules for prose, comments, commits, PRs, and Linear: the banned-phrase list, the significance-announcer tic and its disguises, and the rewrite to apply instead."
 ---
 
 # Prose style
@@ -20,35 +20,26 @@ of the testing; changing voice must not turn an observation into a stronger clai
 
 ## PR descriptions
 
-Keep the reason for the change. Write for a teammate who has not read the diff or conversation.
+Keep every PR description concise and easy to read, including drafts and updates. Write
+in Cassie's voice for a teammate who hasn't read the diff or the conversation.
 
-- Read the repository's current PR template, including hidden guidance, before drafting or
-  updating. Preserve its required headings and content. Aim for 100–180 words overall;
-  required context takes precedence over the length target.
-- **Summary:** State what changes and why. Explain a surprising design choice in plain
-  language, including the constraint that makes it necessary. For example: "Apple Wallet
-  handshakes are single-use, so the client needs stricter retry and logging behavior."
-- **Risk:** Give the required risk level, a concrete failure and its impact, and the relevant
-  recovery action. Keep this distinct from the summary; include rollout details the template requires.
-- **Testing:** Record what Cassie personally tested and the observed results, using first
-  person or concise result bullets. Use the testing she reports or confirms. Ask for her
-  results when they're needed and missing. Keep agent-run checks in chat. Put instructions
-  for reviewers in a separate section when requested or required by the repository.
-  Include the suites, pass counts, build profiles, environments, and walkthrough results
-  that help a reader understand the coverage. Link to screenshots or recordings Cassie
-  provided when they support a result. Attribute CI and stacked PR runs to their source
-  and revision when known, and report their actual status. Close with material coverage
-  gaps and the reason when known.
-- Describe the finished change. Remove debugging history, intermediate failures, stale
-  "unpushed" notes, and follow-up ticket inventories. If a dependency limits this PR's behavior
-  or verification, name that dependency where it affects the reader's assessment.
-- Use ordinary verbs such as "sends," "checks," and "returns." Keep implementation details
-  that explain a decision or help assess risk; trim lists of types, methods, and files that
-  merely repeat the diff.
+- Read the repository's PR instructions and template, including hidden comments. Keep
+  all required headings and evidence. Let the change determine the length.
+- **Summary** Use one or two plain sentences for a focused change. Name the situation
+  that prompted it and what the member or developer can do now. Include a technical
+  detail only when it explains a decision, constraint, or risk.
+- **Risk** Give the required level, who could be affected, what could go wrong, and
+  how to recover. Include rollout details when the template calls for them.
+- **Testing** Say what Cassie tried and what happened in a short paragraph or brief
+  result bullets. Use only results she reported or confirmed. Ask her when details
+  are missing. Keep agent-run checks in chat. Include relevant environments, suites,
+  counts, and links to evidence she supplied. Attribute CI and stacked PR results
+  to their source and revision when known. Name material gaps and why they remain.
+  Put reviewer steps in a separate section only when requested or required.
 
-Before saving, check: "Would a teammate understand why this code exists without asking for
-an explanation?" Give each fact one home, preserve required evidence, and read the description
-aloud for wording you would use with a teammate.
+Before saving, read it aloud. Use everyday verbs, give each fact one home, and cut
+debugging history, lists of changed files, and repeated explanations. Keep dependencies
+that affect what reviewers can test or how they assess the change.
 
 ### Testing example
 
