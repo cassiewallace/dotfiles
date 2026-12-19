@@ -5,7 +5,7 @@ description: Use when implementing or refactoring code, preparing a change for r
 
 # Implementation Simplicity
 
-Inspect existing APIs and comparable callers before adding custom machinery. Complete a simplification pass before handing implementation work to a reviewer.
+Choose the simplest design that preserves the required behavior. Apply this throughout implementation and before every handoff, even when tests pass and reviewers find no defects. Use established project patterns and carry forward lessons from earlier reviews when the same constraints apply.
 
 ## Before implementation
 
@@ -49,6 +49,9 @@ Read the current diff and inspect each added layer, state variable, branch, obse
 
 - Replace custom plumbing when an existing API satisfies the required behavior.
 - Remove state and checks already guaranteed by the event source or owning type.
+- Give each fact one owner. Derive presentation from that state. Keep separate state only for a distinct lifetime or decision, such as whether the UI already handled an event.
+- Trace callbacks end to end. Remove callbacks that only synchronize duplicate state and wrappers that only forward calls. Preserve required ordering, cancellation, and lifetime guarantees.
+- Review the whole flow after a refactor. Check whether the change removed decisions or duplication, or just moved them across more files. Simplify again when the caller still coordinates work the new owner can handle.
 - Prefer direct injection through an existing interface when an intermediary protocol only forwards a dependency. Keep a boundary when its actual implementation enforces a necessary invariant.
 - Consolidate equivalent initialization and failure-construction paths; keep meaningful recovery differences explicit.
 - Reuse existing test helpers and retain tests for distinct behaviors.
