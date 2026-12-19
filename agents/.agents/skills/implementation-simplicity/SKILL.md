@@ -9,6 +9,8 @@ Choose the simplest design that preserves the required behavior. Apply this thro
 
 ## Before implementation
 
+Plan the smallest change a teammate can review in one pass. Start from the original behavior and consider what can stay in place. When revising a PR, measure its full diff first. Simplify the implementation before considering a split. Preserve required behavior and regression coverage.
+
 For inherited work, inspect the full change against the intended base before editing, including staged, unstaged, and untracked files. Identify the parts that fulfill the current request and the parts whose production callers belong to separate work. Preserve existing user edits outside the requested scope.
 
 1. Identify the behavior and constraints the change must preserve.
